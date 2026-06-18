@@ -1,17 +1,34 @@
-# IPTV Live
+# KTV
 
-Lecteur IPTV **Xtream Codes** — *live TV uniquement* (pas de VOD), UX simple, multiplateforme **Windows + macOS (Apple Silicon)**.
+Lecteur **Xtream Codes** pour **macOS (Apple Silicon)** — interface moderne façon UHF : **Live TV, Films (VOD), Séries, Guide TV (EPG)**, enregistrement, restream et téléchargements.
+
+> Anciennement « IPTV Live ». Le dépôt et l'application ont été renommés **KTV** (bundle id `com.kba.ktv`).
 
 ## Fonctionnalités
-- Connexion Xtream (URL / utilisateur / mot de passe, mémorisée).
-- Catégories + recherche + filtre par **qualité** (8K / 4K / FHD / HD / SD) avec badges.
-- Lecture live 1 clic (`mpegts.js` natif Xtream, fallback `hls.js`), clic vidéo ne met **pas** en pause.
-- **Enregistrement** `.mp4` (sans ré-encodage), dossier d'enregistrement **configurable** (disque externe…).
+
+### Navigation & accueil
+- Interface à **sections** (barre latérale) : Accueil · Live TV · Films · Séries · Guide TV · Enregistrements · Réglages.
+- **Accueil** type streaming : hero « reprendre », rangées horizontales (Vu récemment, favoris, catégories).
+- **Accueil configurable** : choix dans *Réglages* des catégories (Live / Films / Séries) affichées en rangées, avec bouton **« tout voir »** ouvrant la catégorie complète.
+- Recherche globale, **vu récemment**, favoris.
+
+### Lecture
+- Connexion Xtream (URL / utilisateur / mot de passe mémorisés, **reconnexion automatique** au lancement, bouton afficher/masquer le mot de passe).
+- **Live TV** en grille de cartes (logo + qualité 8K/4K/FHD/HD/SD + EPG *now/next*), lecture 1 clic (`mpegts.js` natif Xtream, fallback `hls.js`).
+- **Films (VOD)** et **Séries** (saisons/épisodes) — catégories françaises.
+- **Enchaînement automatique** de l'épisode suivant.
+- **Guide TV** : grille EPG (programmes en cours + à venir) par catégorie.
+
+### Enregistrement, partage, téléchargement
+- **Enregistrement** `.mp4` (sans ré-encodage), dossier **configurable**, liste groupée **par date**, export **WhatsApp** optionnel (son + 30 fps).
 - **Restream** : une seule connexion fournisseur partagée vers plusieurs appareils du réseau local.
-- **Tunnel public** (Cloudflare, gratuit) pour diffuser hors du LAN.
-- Sidebar réductible, détails de l'abonnement.
+- **Lien public** (Cloudflare, gratuit) pour diffuser hors du LAN.
+- **Téléchargements** : films et séries (épisode ou **saison entière**), avec tiroir de progression.
+- EPG externe **XMLTV** en secours, détails de l'abonnement.
 
 > ⚠️ Abonnements à **1 connexion** : lecture, enregistrement et restream passent tous par un **relais local** unique → 1 seule connexion fournisseur. Conséquence : tous les spectateurs d'un restream regardent **la même chaîne**.
+
+> 💡 Certains films/épisodes en `.mkv`/`.avi` ne sont pas lus par le lecteur intégré (limite de Chromium) — on peut les **télécharger** puis les ouvrir dans VLC.
 
 ## Développement
 ```bash
@@ -19,30 +36,34 @@ npm install
 npm start
 ```
 
-## Build d'une version portable
-
-### Windows (sur Windows)
-```bash
-npm install
-npm run build:win
-```
-→ `portable/IPTV Live-win32-x64/IPTV Live.exe` (double-clic, aucune installation).
+## Build (version portable)
 
 ### macOS Apple Silicon (sur un Mac M1/M2/M3)
 ```bash
 npm install
 npm run build:mac
 ```
-→ `portable/IPTV Live-darwin-arm64/IPTV Live.app`
+→ `portable/KTV-darwin-arm64/KTV.app`
+
+### Windows (sur Windows)
+```bash
+npm install
+npm run build:win
+```
+→ `portable/KTV-win32-x64/KTV.exe`
 
 > Le build doit être lancé **sur la plateforme cible** : `ffmpeg-static` télécharge le binaire ffmpeg correspondant à l'OS au moment du `npm install`.
 
 > macOS : l'app n'est pas signée. Au 1er lancement, **clic droit → Ouvrir**, ou :
-> `xattr -dr com.apple.quarantine "IPTV Live.app"`
+> `xattr -dr com.apple.quarantine "/Applications/KTV.app"`
+
+## Installation (release)
+Télécharge la dernière version depuis les [**Releases**](https://github.com/vantaflow/ktv/releases), décompresse, glisse **KTV.app** dans `/Applications`.
 
 ## Notes
-- Enregistrements : dossier choisi dans **ℹ️ Infos → Changer le dossier**, sinon `~/IPTV Live Recordings`.
-- Le tunnel télécharge `cloudflared` au 1er usage (stocké dans le dossier de données de l'app).
+- Enregistrements : dossier choisi dans **Réglages → Changer le dossier**, sinon `~/IPTV Live Recordings`.
+- Téléchargements : `~/IPTV Live Downloads`.
+- Le lien public télécharge `cloudflared` au 1er usage (stocké dans le dossier de données de l'app).
 
 ## Stack
 Electron · ffmpeg-static · hls.js · mpegts.js · @electron/packager
