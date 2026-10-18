@@ -20,7 +20,7 @@ const KTV_DEFAULTS = {
   // embarqué). Un utilisateur avancé peut renseigner sa propre clé v4 (tmdbKey) :
   // les appels se font alors en direct vers api.themoviedb.org.
   tmdbKey: '',
-  tmdbProxy: 'https://ktv-tmdb.ancien-compte.workers.dev',
+  tmdbProxy: 'https://ktv-tmdb.bmwmfcknzb.workers.dev',
   tmdbLang: 'fr-FR',
   traktClientId: '',
   traktSecret: '',
@@ -422,7 +422,7 @@ async function ktvTmdb(pathQ) {
     headers = { Authorization: 'Bearer ' + key, accept: 'application/json' };
   } else {
     // Défaut → proxy KTV (token côté serveur).
-    const base = (ktvSetting('tmdbProxy') || 'https://ktv-tmdb.ancien-compte.workers.dev').replace(/\/+$/, '');
+    const base = (ktvSetting('tmdbProxy') || 'https://ktv-tmdb.bmwmfcknzb.workers.dev').replace(/\/+$/, '');
     url = base + '/3' + pathQ + qs;
     headers = { accept: 'application/json' };
   }

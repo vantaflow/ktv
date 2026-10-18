@@ -29,7 +29,7 @@ const RELAY_PORT = 4567;
 // Auto-découverte : on publie l'URL publique active vers un Worker Cloudflare,
 // pour que le site web la récupère et bascule automatiquement (URL trycloudflare
 // éphémère → le site n'a plus besoin d'une saisie manuelle à chaque redémarrage).
-const POINTER_URL = process.env.KTV_POINTER_URL || 'https://restream-pointer.ancien-compte.workers.dev/current';
+const POINTER_URL = process.env.KTV_POINTER_URL || 'https://restream-pointer.bmwmfcknzb.workers.dev/current';
 // ⚠️ Secret d'auth du Worker. Surchargeable par env, mais la valeur par défaut reste
 // embarquée dans l'app distribuée : le vrai correctif est côté Worker (auth signée /
 // révocable), ce secret client ne devrait pas suffire à publier le pointeur public.
@@ -452,7 +452,7 @@ function ensureXmltv() {
    (corrigeable sans rebuild de l'app) et renvoie déjà des epochs UTC ;
    l'app affiche en heure LOCALE (ex. Maroc) → conversion automatique.
    Les clés de chaînes sont normalisées avec le MÊME algo que xmlNorm. */
-const KTV_EPG_API = 'https://ktv-epg.ancien-compte.workers.dev';
+const KTV_EPG_API = 'https://ktv-epg.bmwmfcknzb.workers.dev';
 const webEpg = { index: new Map(), loadedAt: 0, loading: null };
 async function buildWebEpg() {
   const data = JSON.parse((await fetchBuf(KTV_EPG_API + '/sport', BROWSER_UA)).toString('utf8'));
